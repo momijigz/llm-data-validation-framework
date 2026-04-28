@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-data-governance-framework"
+version = "0.1.0"
+description = "AI-Driven Governance Framework for Automated Data Quality Validation in LLM Training Pipelines"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10,<3.14"
+authors = [
+    {name = "Moazzam Khan"}
+]
+keywords = [
+    "llm",
+    "governance",
+    "data-quality",
+    "pii-detection",
+    "gdpr",
+    "mlops"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "pyyaml==6.0.3",
+    # ML/AI dependencies
+    "transformers==5.3.0",
+    "torch==2.10.0",
+    "spacy==3.8.14",
+    "detoxify==0.5.2",
+    "sentence-transformers==5.2.3",
+    "huggingface-hub==1.6.0",
+    "xxhash==3.6.0",
+    "numpy==2.4.1",
+    # API dependencies
+    "fastapi==0.135.1",
+    "uvicorn[standard]==0.42.0",
+    "python-multipart==0.0.22",
+    "pydantic==2.12.5",
+    "python-dotenv==1.2.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black>=23.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0",
+    "pytest>=7.0.0",
+]
+
+[project.urls]
+Repository = "https://github.com/momio/llm-data-governance-framework"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "N", "W"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
